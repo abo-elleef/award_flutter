@@ -2,9 +2,9 @@ import 'dart:convert';
 import 'dart:math';
 import 'package:flutter/material.dart';
 import 'dart:convert' as convert;
-import 'dart:io' show Platform;
+// import 'dart:io' show Platform;
 import 'package:http/http.dart' as http;
-import 'package:google_mobile_ads/google_mobile_ads.dart';
+// import 'package:google_mobile_ads/google_mobile_ads.dart';
 import 'award.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:in_app_review/in_app_review.dart';
@@ -45,11 +45,11 @@ class DetailsState extends State<Details> {
   List lines = [];
   List links = [];
 
-  BannerAd? _bottomBannerAd;
-  bool _isBottomBannerAdReady = false;
+  // BannerAd? _bottomBannerAd;
+  // bool _isBottomBannerAdReady = false;
 
-  NativeAd? _nativeAd;
-  bool _isNativeAdReady = false;
+  // NativeAd? _nativeAd;
+  // bool _isNativeAdReady = false;
   bool _hasInternet = false; // Track internet connectivity
   final Analytics analytics = Analytics(); // Instantiate the analytics class
   final ScrollController _scrollController = ScrollController();
@@ -306,72 +306,72 @@ class DetailsState extends State<Details> {
     });
   }
 
-  void _loadBottomBannerAd() {
-    _bottomBannerAd = BannerAd(
-      adUnitId: _getBottomBannerAdUnitId(),
-      size: AdSize.banner,
-      request: const AdRequest(),
-      listener: BannerAdListener(
-        onAdLoaded: (ad) {
-          if (!mounted) return;
-          setState(() {
-            _isBottomBannerAdReady = true;
-          });
-        },
-        onAdFailedToLoad: (ad, error) {
-          ad.dispose();
-        },
-      ),
-    );
-    _bottomBannerAd?.load();
-  }
+  // void _loadBottomBannerAd() {
+    // _bottomBannerAd = BannerAd(
+      // adUnitId: _getBottomBannerAdUnitId(),
+      // size: AdSize.banner,
+      // request: const AdRequest(),
+      // listener: BannerAdListener(
+        // onAdLoaded: (ad) {
+          // if (!mounted) return;
+          // setState(() {
+            // _isBottomBannerAdReady = true;
+          // });
+        // },
+        // onAdFailedToLoad: (ad, error) {
+          // ad.dispose();
+        // },
+      // ),
+    // );
+    // _bottomBannerAd?.load();
+  // }
 
-  String _getBottomBannerAdUnitId() {
-    if (Platform.isAndroid) {
+  // String _getBottomBannerAdUnitId() {
+    // if (Platform.isAndroid) {
       // return 'ca-app-pub-3940256099942544/6300978111'; // Test
-      return 'ca-app-pub-2772630944180636/8443670141'; // Award
-    } else if (Platform.isIOS) {
-      return 'ca-app-pub-3940256099942544/2934735716'; // Test ad unit ID for iOS
-    }
+      // // return 'ca-app-pub-2772630944180636/8443670141'; // Award
+    // } else if (Platform.isIOS) {
+      // return 'ca-app-pub-3940256099942544/2934735716'; // Test ad unit ID for iOS
+    // }
     // return 'ca-app-pub-3940256099942544/6300978111'; // Test
-    return 'ca-app-pub-2772630944180636/8443670141'; // Award
-  }
+    // // return 'ca-app-pub-2772630944180636/8443670141'; // Award
+  // }
 
-  void _loadNativeAd() {
-    _nativeAd = NativeAd(
-      adUnitId: _getNativeAdUnitId(),
-      listener: NativeAdListener(
-        onAdLoaded: (Ad ad) {
-          print("loading native successfully ");
-          if (!mounted) return;
-          setState(() {
-            _nativeAd = ad as NativeAd;
-            _isNativeAdReady = true;
-          });
-        },
-        onAdFailedToLoad: (Ad ad, LoadAdError error) {
-          print("loading native failed ");
-          print(error);
-          ad.dispose();
-        },
-      ),
-      request: const AdRequest(),
-      nativeTemplateStyle: NativeTemplateStyle(
-        templateType: TemplateType.medium,
-      ),
-    )..load();
-  }
+  // void _loadNativeAd() {
+    // _nativeAd = NativeAd(
+      // adUnitId: _getNativeAdUnitId(),
+      // listener: NativeAdListener(
+        // onAdLoaded: (Ad ad) {
+          // print("loading native successfully ");
+          // if (!mounted) return;
+          // setState(() {
+            // _nativeAd = ad as NativeAd;
+            // _isNativeAdReady = true;
+          // });
+        // },
+        // onAdFailedToLoad: (Ad ad, LoadAdError error) {
+          // print("loading native failed ");
+          // print(error);
+          // ad.dispose();
+        // },
+      // ),
+      // request: const AdRequest(),
+      // nativeTemplateStyle: NativeTemplateStyle(
+        // templateType: TemplateType.medium,
+      // ),
+    // )..load();
+  // }
 
-  String _getNativeAdUnitId() {
-    if (Platform.isAndroid) {
+  // String _getNativeAdUnitId() {
+    // if (Platform.isAndroid) {
       // return 'ca-app-pub-3940256099942544/2247696110'; // Test
-      return 'ca-app-pub-2772630944180636/2469070370'; // Award
-    } else if (Platform.isIOS) {
-      return 'ca-app-pub-3940256099942544/3986624511'; // Test ad unit ID for iOS
-    }
+      // // return 'ca-app-pub-2772630944180636/2469070370'; // Award
+    // } else if (Platform.isIOS) {
+      // return 'ca-app-pub-3940256099942544/3986624511'; // Test ad unit ID for iOS
+    // }
     // return 'ca-app-pub-3940256099942544/2247696110'; // Test
-    return 'ca-app-pub-2772630944180636/2469070370'; // Award
-  }
+    // // return 'ca-app-pub-2772630944180636/2469070370'; // Award
+  // }
 
   @override
   void initState() {
@@ -380,8 +380,8 @@ class DetailsState extends State<Details> {
     fetchUserPreferences();
     _checkInternetConnectivity(); // Check internet connectivity
     fetchData();
-    _loadBottomBannerAd();
-    _loadNativeAd();
+    // _loadBottomBannerAd();
+    // _loadNativeAd();
     _scrollController.addListener(() async {
       if (_scrollController.position.pixels ==
           _scrollController.position.maxScrollExtent) {
@@ -401,8 +401,8 @@ class DetailsState extends State<Details> {
   void dispose() {
     WakelockPlus.disable();
     _searchController.dispose();
-    _bottomBannerAd?.dispose();
-    _nativeAd?.dispose();
+    // _bottomBannerAd?.dispose();
+    // _nativeAd?.dispose();
     _scrollController.dispose();
     _webViewController?.loadRequest(Uri.parse('about:blank'));
     _webViewController = null;
@@ -760,29 +760,29 @@ class DetailsState extends State<Details> {
     return rowContent;
   }
 
-  Widget _buildBottomBannerAdWidget() {
-    if (_isBottomBannerAdReady && _bottomBannerAd != null) {
-      return Container(
-        margin: const EdgeInsets.symmetric(vertical: 10, horizontal: 0),
-        width: _bottomBannerAd!.size.width.toDouble(),
-        height: _bottomBannerAd!.size.height.toDouble(),
-        child: AdWidget(ad: _bottomBannerAd!),
-      );
-    } else {
-      return const SizedBox.shrink(); // Use SizedBox.shrink() for consistency
-    }
-  }
+  // Widget _buildBottomBannerAdWidget() {
+    // if (_isBottomBannerAdReady && _bottomBannerAd != null) {
+      // return Container(
+        // margin: const EdgeInsets.symmetric(vertical: 10, horizontal: 0),
+        // width: _bottomBannerAd!.size.width.toDouble(),
+        // height: _bottomBannerAd!.size.height.toDouble(),
+        // child: AdWidget(ad: _bottomBannerAd!),
+      // );
+    // } else {
+      // return const SizedBox.shrink(); // Use SizedBox.shrink() for consistency
+    // }
+  // }
 
-  Widget _buildNativeAdWidget() {
-    if (_isNativeAdReady && _nativeAd != null) {
-      return Container(
-        margin: const EdgeInsets.symmetric(vertical: 8.0),
-        height: 350,
-        child: AdWidget(ad: _nativeAd!),
-      );
-    }
-    return const SizedBox.shrink();
-  }
+  // Widget _buildNativeAdWidget() {
+    // if (_isNativeAdReady && _nativeAd != null) {
+      // return Container(
+        // margin: const EdgeInsets.symmetric(vertical: 8.0),
+        // height: 350,
+        // child: AdWidget(ad: _nativeAd!),
+      // );
+    // }
+    // return const SizedBox.shrink();
+  // }
 
   List<Widget> buildPageDetails() {
     List<Widget> finalPageDetails = [];
@@ -794,7 +794,7 @@ class DetailsState extends State<Details> {
     }
     finalPageDetails.addAll(_buildList()); // Add the content item
     // Add Native Ad at the end, after all content items
-    finalPageDetails.add(_buildNativeAdWidget());
+    // finalPageDetails.add(_buildNativeAdWidget());
 
     return finalPageDetails;
   }
@@ -919,7 +919,7 @@ class DetailsState extends State<Details> {
         appBar: AppBar(
           title: _isSearching ? _buildSearchField() : Text(widget.name),
           backgroundColor: Colors.green,
-          titleTextStyle: const TextStyle(color: Colors.white, fontSize: 18),
+          titleTextStyle: const TextStyle(color: Colors.white, fontSize: 18.0),
           actions: _buildActions(),
         ),
         body: DecoratedBox(
@@ -963,7 +963,7 @@ class DetailsState extends State<Details> {
                     ),
                   ),
                 ),
-                _buildBottomBannerAdWidget(), // Bottom banner remains at the very bottom
+                // _buildBottomBannerAdWidget(), // Bottom banner remains at the very bottom
               ],
             ),
           ),

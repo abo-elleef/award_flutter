@@ -6,7 +6,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'award.dart';
 import './list_screen.dart';
 import './home_grid_card.dart';
-import 'package:google_mobile_ads/google_mobile_ads.dart';
+// import 'package:google_mobile_ads/google_mobile_ads.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'l10n/app_localizations.dart';
 import 'package:share_plus/share_plus.dart';
@@ -14,7 +14,7 @@ import 'package:share_plus/share_plus.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  MobileAds.instance.initialize(); // Initialize MobileAds - Keep this if other ads are used or planned
+  // MobileAds.instance.initialize(); // Initialize MobileAds - Keep this if other ads are used or planned
   await Firebase.initializeApp(
     options: DefaultFirebaseOptions.currentPlatform,
   );

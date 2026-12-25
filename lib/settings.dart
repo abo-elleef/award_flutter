@@ -5,7 +5,7 @@ import 'dart:io' show Platform;
 import 'award.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:url_launcher/url_launcher.dart';
-import 'package:google_mobile_ads/google_mobile_ads.dart'; // Added import
+// import 'package:google_mobile_ads/google_mobile_ads.dart'; // Added import
 import 'l10n/app_localizations.dart';
 import 'analytics.dart'; // Import the analytics class
 import 'package:awrad3/main.dart'; // Import main.dart to access MyAppState
